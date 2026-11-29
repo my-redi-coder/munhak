@@ -799,6 +799,17 @@
    ]
   },
   {
+   "id": "p-mwm81njy-0",
+   "file": "photos/1429.jpg",
+   "title": "1429보고자란 티..",
+   "zone": "A",
+   "year": "2026",
+   "tags": [],
+   "people": [
+    "최지훈"
+   ]
+  },
+  {
    "id": "p-mx1v8xvh-0",
    "file": "photos/hyundae.jpg",
    "title": "현대문학",
@@ -809,17 +820,6 @@
     "박성한"
    ],
    "frame": "sq"
-  },
-  {
-   "id": "p-mwm81njy-0",
-   "file": "photos/1429.jpg",
-   "title": "1429보고자란 티..",
-   "zone": "A",
-   "year": "2026",
-   "tags": [],
-   "people": [
-    "최지훈"
-   ]
   }
  ]
 }
