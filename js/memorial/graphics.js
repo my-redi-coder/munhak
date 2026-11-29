@@ -33,15 +33,17 @@ function mhBuildGraphics(){
   /* 홀 안쪽 벽 양 끝 꺾쇠 */
   mhWallChevron(-6.5,'out',false,2.6);mhWallChevron(6.5,'out',true,2.6);
 
-  /* --- 입구 홀 바깥 벽: ← 최광야구 / Photo of Today / ZONE A–B → --- */
-  mhWallChevron(-7.2,'in',false);
+  /* --- 입구 홀 바깥 벽: ← 최광야구 / Photo of Today · New Arrival / ZONE A–B → --- */
+  mhWallChevron(-7.5,'in',false);
   var l1=mhPlane(2.6,1.6,mhTexW(2.6,1.6,220,function(x,w,h){x.fillStyle=HALL.red;x.textAlign='left';x.textBaseline='alphabetic';x.font='900 '+Math.round(h*.3)+'px '+MHF.kr;x.fillText('최광야구',4,h*.46);x.fillStyle=HALL.wallMute;x.font='600 '+Math.round(h*.16)+'px '+MHF.cond;x.fillText('Permanent exhibition',6,h*.68)}));
-  mhPut(l1,-4.75,HALL.rOut-.05,2.3,'in');
-  mhWallChevron(7.2,'in',true);
+  mhPut(l1,-5.2,HALL.rOut-.05,2.3,'in');
+  mhWallChevron(7.5,'in',true);
   var l2=mhPlane(2.6,1.6,mhTexW(2.6,1.6,220,function(x,w,h){x.fillStyle=HALL.red;x.textAlign='right';x.textBaseline='alphabetic';x.font='800 '+Math.round(h*.36)+'px '+MHF.cond;x.fillText(zoneText,w-4,h*.46);x.fillStyle=HALL.wallMute;x.font='600 '+Math.round(h*.16)+'px '+MHF.cond;x.fillText('Gallery',w-6,h*.68)}));
-  mhPut(l2,4.75,HALL.rOut-.05,2.3,'in');
-  var hd=mhPlane(5,.7,mhTexW(5,.7,220,function(x,w,h){x.fillStyle=HALL.wallInk;x.textAlign='center';x.textBaseline='middle';x.font='italic 700 '+Math.round(h*.7)+'px '+MHF.cond;x.fillText('Photo of Today',w/2,h*.52)}));
-  mhPut(hd,0,HALL.rOut-.05,3.62,'in');
+  mhPut(l2,5.2,HALL.rOut-.05,2.3,'in');
+  [['Photo of Today',-HALL.featS],['New Arrival',HALL.featS]].forEach(function(a){
+    var hd=mhPlane(3.4,.7,mhTexW(3.4,.7,220,function(x,w,h){x.fillStyle=HALL.wallInk;x.textAlign='center';x.textBaseline='middle';x.font='italic 700 '+Math.round(h*.7)+'px '+MHF.cond;x.fillText(a[0],w/2,h*.52)}));
+    mhPut(hd,a[1],HALL.rOut-.05,3.5,'in');
+  });
 
   /* --- 최광야구 입구: 빨간 문틀 + 흰 글자 --- */
   var red=new THREE.MeshLambertMaterial({color:0xc8102e}),ps=HALL.portalS;

@@ -57,17 +57,25 @@ function mhHangFrame(it,s,scale,opt){
 }
 /* 글씨판을 액자 묶음에 붙이기: x=액자 가운데에서 오른쪽(+)으로, y=액자 가운데에서 위로. 벽에서 살짝 띄움(예전처럼 액자보다 .02 앞) */
 function mhStick(g,m,x,y){scene.remove(m);m.position.set(x,y,.02);g.add(m);return m}
+/* 입구 홀 가운데 두 액자: 왼쪽 오늘의 포토, 오른쪽 New Arrival(photos.json 맨 마지막 = 가장 최근에 추가한 짤, 늘 고정) */
+function mhHangFeatured(it,s,y){
+  var HALL=MH.HALL,sc=HALL.todayScale,tw=HALL.frameW*sc,tW=mhFrameW(it,sc);
+  var g=mhHangFrame(it,s,sc,{y:y,noCaption:true,today:true,wall:'in'});
+  var tc=mhPlane(tw,.36,mhTexW(tw,.36,260,function(x,w,h){x.textBaseline='middle';x.textAlign='left';
+    x.fillStyle=HALL.wallMute;x.font='600 '+Math.round(h*.62)+'px '+MHF.cond;var a=it.code+'   ',aw=x.measureText(a).width;x.fillText(a,2,h/2);
+    x.fillStyle=HALL.wallInk;x.font='700 '+Math.round(h*.55)+'px '+MHF.kr;x.fillText(it.title,2+aw,h/2)}));
+  mhStick(g,tc,(tw-tW)/2,.72-y);  /* 아래 글씨도 액자 왼쪽 끝에 맞춤 */
+}
 function mhBuildFrames(items){
   var HALL=MH.HALL;
   items.forEach(function(it){mhHangFrame(it,it.s,1)});
-  /* 오늘의 포토: 입장할 때 하나 고정 (지난번과 다른 짤). 짤이 하나도 없으면 안 걸어요 */
-  var pool=items.filter(function(it){return !it.empty});if(!pool.length)return;
+  /* 짤이 하나도 없으면 두 액자 모두 안 걸어요 */
+  var all=items.filter(function(it){return !it.empty});if(!all.length)return;
+  var nw=all.reduce(function(a,b){return(b.seq||0)>(a.seq||0)?b:a});MH.newest=nw;
+  /* 오늘의 포토: 입장할 때 하나 고정 (지난번과 다른 짤, New Arrival과 같은 짤은 피함) */
+  var pool=all.filter(function(it){return it!==nw});if(!pool.length)pool=all;
   var last=store.get(MH.KEY.today,''),cand=pool.filter(function(it){return it.code!==last});
   MH.today=pick(cand.length?cand:pool);store.set(MH.KEY.today,MH.today.code);
-  var tg=mhHangFrame(MH.today,0,HALL.todayScale,{y:2.02,noCaption:true,today:true,wall:'in'});
-  var T=MH.today,tw=HALL.frameW*HALL.todayScale,tW=mhFrameW(T,HALL.todayScale);
-  var tc=mhPlane(tw,.36,mhTexW(tw,.36,260,function(x,w,h){x.textBaseline='middle';x.textAlign='left';
-    x.fillStyle=HALL.wallMute;x.font='600 '+Math.round(h*.62)+'px '+MHF.cond;var a=T.code+'   ',aw=x.measureText(a).width;x.fillText(a,2,h/2);
-    x.fillStyle=HALL.wallInk;x.font='700 '+Math.round(h*.55)+'px '+MHF.kr;x.fillText(T.title,2+aw,h/2)}));
-  mhStick(tg,tc,(tw-tW)/2,.72-2.02);  /* 아래 글씨도 액자 왼쪽 끝에 맞춤 */
+  mhHangFeatured(MH.today,-HALL.featS,2.02);
+  mhHangFeatured(nw,HALL.featS,2.02);
 }

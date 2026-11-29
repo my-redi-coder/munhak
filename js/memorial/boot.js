@@ -36,7 +36,7 @@ function mhBoot(photos){
 var MH_FONTS=['800 40px "Barlow Condensed"','italic 800 40px "Barlow Condensed"','italic 700 40px "Barlow Condensed"','600 40px "Barlow Condensed"','900 40px "Noto Sans KR"','700 40px "Noto Sans KR"','500 40px "Noto Sans KR"'];
 function mhLoadFonts(txt){return document.fonts&&document.fonts.load?Promise.all(MH_FONTS.map(function(f){return document.fonts.load(f,txt)})):Promise.resolve()}
 function mhFontsReady(){
-  return Promise.race([mhLoadFonts('최광야구입구홀 ZONE AB V6 Go for it! Photo of Today Permanent exhibition Gallery 0123456789'),new Promise(function(r){setTimeout(r,MH.FONT_WAIT)})]);
+  return Promise.race([mhLoadFonts('최광야구입구홀 ZONE AB V6 Go for it! Photo of Today New Arrival Permanent exhibition Gallery 0123456789'),new Promise(function(r){setTimeout(r,MH.FONT_WAIT)})]);
 }
 function mhFontsLater(photos){
   var txt='다음전시를준비하고있어요짤이걸릴자리거포인생유니폼헬멧장갑시즌착용홈런볼테이블공이박힌채사인우승상금명품가방창단기록기념표창감사계약오만원장'+photos.map(function(p){return p.title+(p.comment||'')}).join('');

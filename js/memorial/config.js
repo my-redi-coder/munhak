@@ -23,7 +23,8 @@ var MH={
     zoneStart:9.5,                             /* A존 시작 (B는 A 길이만큼 뒤) */
     gap:3.9,                                   /* 액자 사이 간격 */
     frameW:2.8,frameH:1.575,frameY:1.95,       /* 액자(16:9) 크기·가운데 높이 */
-    todayScale:1.3,                            /* 오늘의 포토 액자 배율 */
+    todayScale:1.1,                            /* 오늘의 포토·New Arrival 액자 배율 */
+    featS:1.9,                                 /* 두 액자가 가운데에서 좌우로 떨어진 거리(m) */
     endL:-51,endR:98,                          /* 통로 양 끝 (layout.js가 다시 계산) */
     walkSpeed:2.7,
     wallInk:'#1e2329',wallMute:'#6b7178',red:'#c8102e',wine:'#8f1630'
