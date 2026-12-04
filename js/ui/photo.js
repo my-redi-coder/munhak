@@ -13,7 +13,7 @@
 var PHOTO={url:null,name:'munhak',SIZE:1080,shot:null,cap:null,date:'',pola:false,font:null};
 /* 사진 칸 한 변을 1로 둔 비율. 화면 틀(styles/photozone.css의 .pz-paper·.pz-win)도 같은 비율이에요 */
 var POLA={side:.075,top:.075,bot:.29,pad:.09,
-  paper:'#fbf8f1',bg:'#f4ece6',ink:'#2b3a5c',inkSoft:'#5b6680',petal:'#f6a9bf',petalLine:'#d9809c',tape:'rgba(246,186,203,.82)',
+  paper:'#fbf8f1',bg:'#f4ece6',ink:'#2b3a5c',inkSoft:'#5b6680',tape:'rgba(246,186,203,.82)',
   font:'"Nanum Pen Script", "Gaegu", cursive',capSize:.085,dateSize:.058};
 /* 써 둔 폴라로이드 글씨(없으면 빈칸) */
 function polaCapGet(){var v=store.get('polaCap','');return typeof v==='string'?v:''}
@@ -40,13 +40,6 @@ function photoWin(){
   if(pr!==pr0){renderer.setPixelRatio(pr0);renderer.render(scene,camera)}
   return o;
 }
-/* 벚꽃잎 하나(가운데 홈이 파인 잎) */
-function polaPetal(x,cx,cy,r,rot){
-  x.save();x.translate(cx,cy);x.rotate(rot);x.beginPath();
-  x.moveTo(0,r);x.bezierCurveTo(-r*1.1,r*.4,-r*.9,-r*.8,-r*.22,-r*.9);x.lineTo(0,-r*.62);x.lineTo(r*.22,-r*.9);x.bezierCurveTo(r*.9,-r*.8,r*1.1,r*.4,0,r);
-  x.fillStyle=POLA.petal;x.fill();x.lineWidth=r*.09;x.strokeStyle=POLA.petalLine;x.stroke();
-  x.beginPath();x.moveTo(0,r*.6);x.lineTo(0,-r*.2);x.lineWidth=r*.07;x.stroke();x.restore();
-}
 /* 마스킹테이프: 양 끝이 톱니처럼 뜯긴 반투명 띠 */
 function polaTape(x,cx,cy,w,h,rot){
   x.save();x.translate(cx,cy);x.rotate(rot);var z=h/6;
@@ -66,13 +59,12 @@ function polaCompose(shot,cap,date){
   for(var i=0;i<2600;i++){x.fillStyle=Math.random()<.5?'#000':'#fff';x.globalAlpha=Math.random()*.035;x.fillRect(Math.random()*W,Math.random()*H,1+Math.random()*2,1+Math.random()*2)}x.globalAlpha=1;
   /* 사진 + 칸 테두리 그늘 */
   x.drawImage(shot,sd,tp,P,P);x.strokeStyle='rgba(60,40,20,.12)';x.lineWidth=3;x.strokeRect(sd+1.5,tp+1.5,P-3,P-3);
-  /* 문구(왼쪽, 살짝 기울게) + 꽃잎 */
-  var by=tp+P,fs=P*POLA.capSize,maxW=P*.82;x.font=fs+'px '+POLA.font;
+  /* 문구(왼쪽, 살짝 기울게). 끝 벚꽃잎은 2026-12-04에 뺐어요. 길면 maxW 안에 들어가게 글씨가 작아져요 */
+  var by=tp+P,fs=P*POLA.capSize,maxW=P*.94;x.font=fs+'px '+POLA.font;
   while(x.measureText(cap).width>maxW&&fs>P*.05){fs*=.94;x.font=fs+'px '+POLA.font}
-  var cx=sd+P*.03,cy=by+bt*.42,tw=x.measureText(cap).width;
-  if(cap){/* 빈칸이면 글씨·꽃잎 없이(날짜만) */
+  var cx=sd+P*.03,cy=by+bt*.42;
+  if(cap){/* 빈칸이면 글씨 없이(날짜만) */
     x.save();x.translate(cx,cy);x.rotate(-.025);x.fillStyle=POLA.ink;x.textBaseline='middle';x.textAlign='left';x.fillText(cap,0,0);x.restore();
-    polaPetal(x,cx+tw+fs*.55,cy-fs*.28,fs*.3,.5);
   }
   /* 날짜(오른쪽 아래) */
   x.font=(P*POLA.dateSize)+'px '+POLA.font;x.fillStyle=POLA.inkSoft;x.textAlign='right';x.textBaseline='middle';x.fillText(date,sd+P-P*.02,by+bt*.76);
