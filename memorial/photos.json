@@ -820,6 +820,46 @@
     "박성한"
    ],
    "frame": "sq"
+  },
+  {
+   "id": "p-mxepuohv-0",
+   "file": "photos/goldendew.jpg",
+   "title": "골든듀",
+   "zone": "A",
+   "year": "2026",
+   "tags": [
+    "수상"
+   ],
+   "people": [
+    "박성한"
+   ],
+   "frame": "sq"
+  },
+  {
+   "id": "p-mxepuohv-1",
+   "file": "photos/goldengu.jpg",
+   "title": "골든구",
+   "zone": "A",
+   "year": "2026",
+   "tags": [],
+   "people": [
+    "구자욱"
+   ],
+   "frame": "sq"
+  },
+  {
+   "id": "p-mxepuohv-2",
+   "file": "photos/dewbaesa.jpg",
+   "title": "듀배사",
+   "zone": "A",
+   "year": "2026",
+   "tags": [
+    "수상"
+   ],
+   "people": [
+    "구자욱",
+    "박성한"
+   ]
   }
  ]
 }

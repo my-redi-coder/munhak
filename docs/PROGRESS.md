@@ -4,6 +4,14 @@
 
 
 
+## 빅보드 '골든글러브 2관왕' + 문학기념관 짤 3장 (2026-12-08)
+
+- 박성한(유격수)·구자욱(외야수) 2026 골든글러브 동시 수상 기념으로 빅보드 평소 화면을 바꿈(`TD.PICK='gg'`)
+- 바탕은 웰컴보드 공통 빨간 조명(`tdBg`로 따로 뺌), 왼쪽 황금 글러브(공 쏙), 오른쪽 문구: **No.2 박성한 & No.5 구자욱** + 흰 줄 / 큰 금색 **GOLDEN GLOVE** / **2026 SHORTSTOP & OUTFIELDER**. 글꼴은 검은고딕
+- 움직이지 않는 한 장 그림(반짝이 별은 그림 안에 고정, 폰 가볍게). 쓱자욱 화면으로 돌리려면 `TD.PICK='koo'`
+- 문학기념관 A존에 짤 3장: 골든듀 · 골든구 · 듀배사 (`photos/w/` 사본 포함, New Arrival = 듀배사)
+- 새 파일: `js/world/ggboard.js`(그림). 바뀐 파일: `js/world/todayboard.js`(gg 화면·`tdBg`), `stadium.html`(스크립트 1줄), `memorial/photos.json`, `memorial/photos/`(짤 3장 + 사본 3장)
+
 ## 플레이어존 폴라로이드 문구 25자 + 끝 벚꽃잎 뺌 (2026-12-04)
 
 - 폴라로이드 아래 손글씨 최대 글자 수 15 → **25자** (`PZ_CFG.pola.max`, 입력칸 `#polaCapIn` maxlength)
