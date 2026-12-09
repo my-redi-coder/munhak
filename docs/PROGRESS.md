@@ -4,6 +4,11 @@
 
 
 
+## 문학기념관 짤 1장: 듀다발 (2026-12-10)
+
+- A존에 '듀다발'(박성한) 추가, `photos/w/` 사본 포함. 이제 New Arrival = 듀다발
+- 바뀐 파일: `memorial/photos.json`, `memorial/photos/dudabal.jpg`, `memorial/photos/w/dudabal.jpg`
+
 ## 빅보드 '골든글러브 2관왕' + 문학기념관 짤 3장 (2026-12-08)
 
 - 박성한(유격수)·구자욱(외야수) 2026 골든글러브 동시 수상 기념으로 빅보드 평소 화면을 바꿈(`TD.PICK='gg'`)
