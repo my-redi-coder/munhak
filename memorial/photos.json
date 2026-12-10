@@ -222,14 +222,14 @@
    ]
   },
   {
-   "id": "p-mwkrzc2x-6",
-   "file": "photos/potato.jpg",
-   "title": "흑백감자",
+   "id": "p-mwkupfq1-1",
+   "file": "photos/ggi1.jpg",
+   "title": "ㅗ",
    "zone": "B",
    "year": "-",
    "tags": [],
    "people": [
-    "조형우"
+    "김성현"
    ],
    "frame": "sq"
   },
@@ -547,18 +547,6 @@
    ]
   },
   {
-   "id": "p-mwkupfq1-1",
-   "file": "photos/ggi1.jpg",
-   "title": "ㅗ",
-   "zone": "B",
-   "year": "-",
-   "tags": [],
-   "people": [
-    "김성현"
-   ],
-   "frame": "sq"
-  },
-  {
    "id": "p-mwkupfq1-2",
    "file": "photos/ggi2.jpg",
    "title": "ㅗ",
@@ -567,6 +555,18 @@
    "tags": [],
    "people": [
     "문승원"
+   ],
+   "frame": "sq"
+  },
+  {
+   "id": "p-mwkrzc2x-6",
+   "file": "photos/potato.jpg",
+   "title": "흑백감자",
+   "zone": "B",
+   "year": "-",
+   "tags": [],
+   "people": [
+    "조형우"
    ],
    "frame": "sq"
   },
