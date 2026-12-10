@@ -871,6 +871,44 @@
    "people": [
     "박성한"
    ]
+  },
+  {
+   "id": "p-mxhp1qj3-0",
+   "file": "photos/onepl.jpg",
+   "title": "원쁠원쁠원크랍맨에게한표",
+   "zone": "A",
+   "year": "2026",
+   "tags": [],
+   "people": [
+    "오태곤"
+   ],
+   "frame": "sq"
+  },
+  {
+   "id": "p-mxhp1qj3-1",
+   "file": "photos/onlyone.jpg",
+   "title": "한명만행복한사진",
+   "zone": "K",
+   "year": "2026",
+   "tags": [
+    "최광야구"
+   ],
+   "people": [
+    "박성한",
+    "오태곤"
+   ]
+  },
+  {
+   "id": "p-mxhp1qj3-2",
+   "file": "photos/gaerongsik.jpg",
+   "title": "개롱식 초청장",
+   "zone": "A",
+   "year": "2026",
+   "tags": [],
+   "people": [
+    "구자욱"
+   ],
+   "frame": "sq"
   }
  ]
 }
